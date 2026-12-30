@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "results",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "مخيم دير البلح", "population": 22000, "services": 4, "pop_per_service": 5500.0, "area": 1037971.7024476776, "covered_area": 1037628.1628200694, "uncovered_area": 343.53962760826107, "coverage": 100.0, "unserved_pop": 0, "nearest_m": 282 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 34.3325, 31.42 ], [ 34.347, 31.42 ], [ 34.347, 31.4335 ], [ 34.341, 31.428 ], [ 34.3325, 31.42 ] ] ] } },
+{ "type": "Feature", "properties": { "name": "وسط دير البلح", "population": 18000, "services": 3, "pop_per_service": 6000.0, "area": 3559387.4892606135, "covered_area": 1942335.8571932914, "uncovered_area": 1617051.632067322, "coverage": 54.6, "unserved_pop": 8172, "nearest_m": 725 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 34.326, 31.408 ], [ 34.356, 31.408 ], [ 34.356, 31.42 ], [ 34.347, 31.42 ], [ 34.3325, 31.42 ], [ 34.327, 31.415 ], [ 34.326, 31.408 ] ] ] } },
+{ "type": "Feature", "properties": { "name": "جنوب دير البلح", "population": 9000, "services": 5, "pop_per_service": 1800.0, "area": 3794500.9496589755, "covered_area": 2343312.1424003216, "uncovered_area": 1451188.8072586539, "coverage": 61.8, "unserved_pop": 3438, "nearest_m": 346 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 34.326, 31.396 ], [ 34.356, 31.396 ], [ 34.356, 31.4 ], [ 34.356, 31.408 ], [ 34.326, 31.408 ], [ 34.326, 31.396 ] ] ] } },
+{ "type": "Feature", "properties": { "name": "شمال دير البلح", "population": 14000, "services": 3, "pop_per_service": 4667.0, "area": 3898913.0364470351, "covered_area": 2616861.4919836516, "uncovered_area": 1282051.5444633835, "coverage": 67.1, "unserved_pop": 4606, "nearest_m": 487 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 34.347, 31.42 ], [ 34.356, 31.42 ], [ 34.37, 31.42 ], [ 34.37, 31.436 ], [ 34.35, 31.4365 ], [ 34.347, 31.4335 ], [ 34.347, 31.42 ] ] ] } },
+{ "type": "Feature", "properties": { "name": "شرق دير البلح", "population": 12000, "services": 5, "pop_per_service": 2400.0, "area": 5269705.0075386493, "covered_area": 3314083.3610205753, "uncovered_area": 1955621.646518074, "coverage": 62.9, "unserved_pop": 4452, "nearest_m": 656 }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 34.356, 31.4 ], [ 34.381, 31.4 ], [ 34.381, 31.42 ], [ 34.37, 31.42 ], [ 34.356, 31.42 ], [ 34.356, 31.408 ], [ 34.356, 31.4 ] ] ] } }
+]
+}

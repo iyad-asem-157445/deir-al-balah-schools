@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b53d7d1ef3b498137626614fda2a3f6b {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+    
+                    <style>
+                        .geo_json_tooltip_c959a775ab8d6fd416f332f6fde71e38 {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_b53d7d1ef3b498137626614fda2a3f6b" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b53d7d1ef3b498137626614fda2a3f6b = L.map(
+                "map_b53d7d1ef3b498137626614fda2a3f6b",
+                {
+                    center: [0.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 1,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_a99446e1857102049633b612252998d1 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a99446e1857102049633b612252998d1.addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            (function (map) {
+                // Without any points, e.g. when the data on the map is empty,
+                // there is nothing to fit. fitBounds would throw an error and
+                // stop the script that draws the rest of the map.
+                if (!L.latLngBounds([[31.395999999999997, 34.326], [31.436499999999995, 34.381]]).isValid()) {
+                    return;
+                }
+                function fit() {
+                    map.fitBounds(
+                        [[31.395999999999997, 34.326], [31.436499999999995, 34.381]],
+                        {}
+                    );
+                }
+                fit();
+                // A map that is hidden while it loads, like a notebook cell
+                // outside the viewport or an inactive tab, has no size yet,
+                // so fitBounds zooms all the way out. Fit again once the map
+                // gets a size.
+                var container = map.getContainer();
+                if (
+                    !(container.clientWidth && container.clientHeight)
+                    && typeof ResizeObserver !== "undefined"
+                ) {
+                    var observer = new ResizeObserver(function () {
+                        if (container.clientWidth && container.clientHeight) {
+                            observer.disconnect();
+                            map.invalidateSize();
+                            fit();
+                        }
+                    });
+                    observer.observe(container);
+                }
+            })(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var choropleth_33e80f6243e7f7ef1c2d9421a41d9fbf = L.featureGroup(
+                [],
+                {
+}
+            );
+        
+    
+        function geo_json_28021efe4a3a0a69869891e273d049d7_styler(feature) {
+            switch(feature.id) {
+                case "0": 
+                    return {"color": "black", "fillColor": "#006837", "fillOpacity": 0.6, "opacity": 0.5, "weight": 1};
+                case "1": case "2": 
+                    return {"color": "black", "fillColor": "#ffffcc", "fillOpacity": 0.6, "opacity": 0.5, "weight": 1};
+                default:
+                    return {"color": "black", "fillColor": "#d9f0a3", "fillOpacity": 0.6, "opacity": 0.5, "weight": 1};
+            }
+        }
+
+        function geo_json_28021efe4a3a0a69869891e273d049d7_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                });
+            })(layer);
+
+            layer.on({
+            });
+        };
+        var geo_json_28021efe4a3a0a69869891e273d049d7 = L.geoJson(null, {
+                onEachFeature: geo_json_28021efe4a3a0a69869891e273d049d7_onEachFeature,
+            
+                style: geo_json_28021efe4a3a0a69869891e273d049d7_styler,
+            ...{
+}
+        });
+
+        function geo_json_28021efe4a3a0a69869891e273d049d7_add (data) {
+            geo_json_28021efe4a3a0a69869891e273d049d7
+                .addData(data);
+        }
+            geo_json_28021efe4a3a0a69869891e273d049d7_add({"features": [{"geometry": {"coordinates": [[[34.3325, 31.41999999999999], [34.347, 31.420000000000005], [34.347, 31.43350000000001], [34.341, 31.427999999999997], [34.3325, 31.41999999999999]]], "type": "Polygon"}, "id": "0", "properties": {"area": 1037971.7024476776, "coverage": 100.0, "covered_area": 1037628.1628200694, "name": "\u0645\u062e\u064a\u0645 \u062f\u064a\u0631 \u0627\u0644\u0628\u0644\u062d", "nearest_m": 282, "pop_per_service": 5500.0, "population": 22000, "services": 4, "uncovered_area": 343.53962760826107, "unserved_pop": 0}, "type": "Feature"}, {"geometry": {"coordinates": [[[34.326, 31.408000000000005], [34.356, 31.407999999999998], [34.356, 31.41999999999999], [34.347, 31.420000000000005], [34.3325, 31.41999999999999], [34.327, 31.415], [34.326, 31.408000000000005]]], "type": "Polygon"}, "id": "1", "properties": {"area": 3559387.4892606135, "coverage": 54.6, "covered_area": 1942335.8571932914, "name": "\u0648\u0633\u0637 \u062f\u064a\u0631 \u0627\u0644\u0628\u0644\u062d", "nearest_m": 725, "pop_per_service": 6000.0, "population": 18000, "services": 3, "uncovered_area": 1617051.632067322, "unserved_pop": 8172}, "type": "Feature"}, {"geometry": {"coordinates": [[[34.326, 31.396000000000004], [34.356, 31.395999999999997], [34.356, 31.399999999999995], [34.356, 31.407999999999998], [34.326, 31.408000000000005], [34.326, 31.396000000000004]]], "type": "Polygon"}, "id": "2", "properties": {"area": 3794500.9496589755, "coverage": 61.8, "covered_area": 2343312.1424003216, "name": "\u062c\u0646\u0648\u0628 \u062f\u064a\u0631 \u0627\u0644\u0628\u0644\u062d", "nearest_m": 346, "pop_per_service": 1800.0, "population": 9000, "services": 5, "uncovered_area": 1451188.807258654, "unserved_pop": 3438}, "type": "Feature"}, {"geometry": {"coordinates": [[[34.347, 31.420000000000005], [34.356, 31.41999999999999], [34.37, 31.419999999999998], [34.37, 31.435999999999996], [34.35, 31.436499999999995], [34.347, 31.43350000000001], [34.347, 31.420000000000005]]], "type": "Polygon"}, "id": "3", "properties": {"area": 3898913.036447035, "coverage": 67.1, "covered_area": 2616861.4919836516, "name": "\u0634\u0645\u0627\u0644 \u062f\u064a\u0631 \u0627\u0644\u0628\u0644\u062d", "nearest_m": 487, "pop_per_service": 4667.0, "population": 14000, "services": 3, "uncovered_area": 1282051.5444633835, "unserved_pop": 4606}, "type": "Feature"}, {"geometry": {"coordinates": [[[34.356, 31.399999999999995], [34.381, 31.400000000000006], [34.381, 31.419999999999998], [34.37, 31.419999999999998], [34.356, 31.41999999999999], [34.356, 31.407999999999998], [34.356, 31.399999999999995]]], "type": "Polygon"}, "id": "4", "properties": {"area": 5269705.007538649, "coverage": 62.9, "covered_area": 3314083.3610205753, "name": "\u0634\u0631\u0642 \u062f\u064a\u0631 \u0627\u0644\u0628\u0644\u062d", "nearest_m": 656, "pop_per_service": 2400.0, "population": 12000, "services": 5, "uncovered_area": 1955621.646518074, "unserved_pop": 4452}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_28021efe4a3a0a69869891e273d049d7.addTo(choropleth_33e80f6243e7f7ef1c2d9421a41d9fbf);
+        
+    
+    var color_map_c2d8c27832f3dd867eefd8d404e04e93 = {};
+
+    
+    color_map_c2d8c27832f3dd867eefd8d404e04e93.color = d3.scale.threshold()
+              .domain([54.6, 54.690981963927854, 54.78196392785571, 54.872945891783566, 54.963927855711425, 55.05490981963928, 55.14589178356714, 55.23687374749499, 55.32785571142285, 55.4188376753507, 55.50981963927856, 55.60080160320641, 55.69178356713427, 55.782765531062125, 55.873747494989985, 55.96472945891784, 56.05571142284569, 56.14669338677355, 56.2376753507014, 56.32865731462926, 56.41963927855711, 56.51062124248497, 56.601603206412825, 56.692585170340685, 56.78356713426854, 56.8745490981964, 56.96553106212425, 57.05651302605211, 57.14749498997996, 57.23847695390782, 57.32945891783567, 57.420440881763525, 57.511422845691385, 57.60240480961924, 57.6933867735471, 57.78436873747495, 57.87535070140281, 57.96633266533066, 58.05731462925852, 58.14829659318637, 58.23927855711423, 58.330260521042085, 58.42124248496994, 58.5122244488978, 58.60320641282566, 58.69418837675351, 58.78517034068136, 58.87615230460922, 58.96713426853707, 59.05811623246493, 59.149098196392785, 59.240080160320645, 59.3310621242485, 59.42204408817636, 59.51302605210421, 59.60400801603207, 59.69498997995992, 59.78597194388777, 59.87695390781563, 59.967935871743485, 60.058917835671345, 60.1498997995992, 60.24088176352706, 60.33186372745491, 60.42284569138277, 60.51382765531062, 60.60480961923848, 60.69579158316633, 60.78677354709419, 60.877755511022045, 60.968737474949904, 61.05971943887776, 61.15070140280561, 61.24168336673347, 61.33266533066132, 61.42364729458918, 61.51462925851703, 61.60561122244489, 61.696593186372745, 61.787575150300604, 61.87855711422846, 61.969539078156316, 62.06052104208417, 62.15150300601203, 62.24248496993988, 62.33346693386774, 62.42444889779559, 62.515430861723445, 62.606412825651304, 62.697394789579164, 62.788376753507016, 62.87935871743487, 62.97034068136273, 63.06132264529058, 63.15230460921843, 63.24328657314629, 63.33426853707415, 63.425250501002004, 63.51623246492986, 63.607214428857716, 63.698196392785576, 63.78917835671343, 63.88016032064128, 63.97114228456914, 64.062124248497, 64.15310621242485, 64.2440881763527, 64.33507014028056, 64.42605210420842, 64.51703406813627, 64.60801603206413, 64.69899799599199, 64.78997995991985, 64.88096192384769, 64.97194388777555, 65.06292585170341, 65.15390781563127, 65.24488977955912, 65.33587174348698, 65.42685370741484, 65.51783567134268, 65.60881763527054, 65.6997995991984, 65.79078156312626, 65.8817635270541, 65.97274549098196, 66.06372745490982, 66.15470941883768, 66.24569138276553, 66.33667334669339, 66.42765531062125, 66.51863727454909, 66.60961923847695, 66.70060120240481, 66.79158316633267, 66.88256513026052, 66.97354709418838, 67.06452905811624, 67.1555110220441, 67.24649298597194, 67.3374749498998, 67.42845691382766, 67.51943887775552, 67.61042084168336, 67.70140280561122, 67.79238476953908, 67.88336673346693, 67.97434869739479, 68.06533066132265, 68.15631262525051, 68.24729458917835, 68.33827655310621, 68.42925851703407, 68.52024048096193, 68.61122244488978, 68.70220440881764, 68.7931863727455, 68.88416833667335, 68.9751503006012, 69.06613226452906, 69.15711422845692, 69.24809619238476, 69.33907815631262, 69.43006012024048, 69.52104208416834, 69.61202404809619, 69.70300601202405, 69.79398797595191, 69.88496993987977, 69.97595190380761, 70.06693386773547, 70.15791583166333, 70.24889779559118, 70.33987975951904, 70.4308617234469, 70.52184368737475, 70.61282565130261, 70.70380761523046, 70.79478957915832, 70.88577154308618, 70.97675350701402, 71.06773547094188, 71.15871743486974, 71.24969939879759, 71.34068136272545, 71.43166332665331, 71.52264529058117, 71.61362725450903, 71.70460921843687, 71.79559118236473, 71.88657314629259, 71.97755511022044, 72.0685370741483, 72.15951903807616, 72.25050100200401, 72.34148296593186, 72.43246492985972, 72.52344689378758, 72.61442885771544, 72.70541082164328, 72.79639278557114, 72.887374749499, 72.97835671342685, 73.06933867735471, 73.16032064128257, 73.25130260521043, 73.34228456913829, 73.43326653306613, 73.52424849699399, 73.61523046092185, 73.7062124248497, 73.79719438877756, 73.88817635270541, 73.97915831663326, 74.07014028056112, 74.16112224448898, 74.25210420841684, 74.3430861723447, 74.43406813627254, 74.5250501002004, 74.61603206412826, 74.70701402805611, 74.79799599198397, 74.88897795591183, 74.97995991983969, 75.07094188376753, 75.16192384769539, 75.25290581162325, 75.34388777555111, 75.43486973947896, 75.52585170340681, 75.61683366733467, 75.70781563126252, 75.79879759519038, 75.88977955911824, 75.9807615230461, 76.07174348697394, 76.1627254509018, 76.25370741482966, 76.34468937875752, 76.43567134268537, 76.52665330661323, 76.61763527054109, 76.70861723446893, 76.79959919839679, 76.89058116232465, 76.98156312625251, 77.07254509018036, 77.16352705410821, 77.25450901803607, 77.34549098196393, 77.43647294589178, 77.52745490981964, 77.6184368737475, 77.70941883767536, 77.8004008016032, 77.89138276553106, 77.98236472945892, 78.07334669338677, 78.16432865731463, 78.25531062124249, 78.34629258517035, 78.43727454909819, 78.52825651302605, 78.61923847695391, 78.71022044088177, 78.80120240480962, 78.89218436873747, 78.98316633266533, 79.0741482965932, 79.16513026052104, 79.2561122244489, 79.34709418837676, 79.4380761523046, 79.52905811623246, 79.62004008016032, 79.71102204408818, 79.80200400801603, 79.89298597194389, 79.98396793587175, 80.0749498997996, 80.16593186372745, 80.25691382765531, 80.34789579158317, 80.43887775551103, 80.52985971943887, 80.62084168336673, 80.7118236472946, 80.80280561122244, 80.8937875751503, 80.98476953907816, 81.07575150300602, 81.16673346693386, 81.25771543086172, 81.34869739478958, 81.43967935871744, 81.53066132264529, 81.62164328657315, 81.712625250501, 81.80360721442887, 81.89458917835671, 81.98557114228457, 82.07655310621243, 82.16753507014027, 82.25851703406813, 82.349498997996, 82.44048096192385, 82.5314629258517, 82.62244488977956, 82.71342685370742, 82.80440881763528, 82.89539078156312, 82.98637274549098, 83.07735470941884, 83.16833667334669, 83.25931863727455, 83.3503006012024, 83.44128256513027, 83.53226452905811, 83.62324649298597, 83.71422845691383, 83.80521042084169, 83.89619238476953, 83.9871743486974, 84.07815631262525, 84.1691382765531, 84.26012024048096, 84.35110220440882, 84.44208416833668, 84.53306613226454, 84.62404809619238, 84.71503006012024, 84.8060120240481, 84.89699398797595, 84.9879759519038, 85.07895791583167, 85.16993987975951, 85.26092184368737, 85.35190380761523, 85.44288577154309, 85.53386773547095, 85.6248496993988, 85.71583166332665, 85.80681362725451, 85.89779559118236, 85.98877755511022, 86.07975951903808, 86.17074148296594, 86.26172344689378, 86.35270541082164, 86.4436873747495, 86.53466933867736, 86.6256513026052, 86.71663326653307, 86.80761523046093, 86.89859719438877, 86.98957915831664, 87.08056112224449, 87.17154308617233, 87.26252505010021, 87.35350701402805, 87.4444889779559, 87.53547094188377, 87.62645290581162, 87.71743486973948, 87.80841683366734, 87.89939879759518, 87.99038076152306, 88.0813627254509, 88.17234468937875, 88.26332665330662, 88.35430861723447, 88.44529058116233, 88.53627254509018, 88.62725450901803, 88.71823647294589, 88.80921843687375, 88.9002004008016, 88.99118236472947, 89.08216432865731, 89.17314629258517, 89.26412825651303, 89.35511022044088, 89.44609218436874, 89.5370741482966, 89.62805611222444, 89.7190380761523, 89.81002004008016, 89.90100200400802, 89.99198396793588, 90.08296593186373, 90.17394789579157, 90.26492985971944, 90.35591182364729, 90.44689378757515, 90.53787575150301, 90.62885771543085, 90.71983967935873, 90.81082164328657, 90.90180360721442, 90.99278557114229, 91.08376753507014, 91.174749498998, 91.26573146292586, 91.3567134268537, 91.44769539078156, 91.53867735470942, 91.62965931863727, 91.72064128256514, 91.81162324649299, 91.90260521042084, 91.9935871743487, 92.08456913827655, 92.17555110220441, 92.26653306613227, 92.35751503006011, 92.44849699398797, 92.53947895791583, 92.63046092184369, 92.72144288577155, 92.8124248496994, 92.90340681362724, 92.99438877755512, 93.08537074148296, 93.17635270541082, 93.26733466933868, 93.35831663326653, 93.44929859719439, 93.54028056112224, 93.63126252505009, 93.72224448897796, 93.81322645290581, 93.90420841683367, 93.99519038076153, 94.08617234468937, 94.17715430861723, 94.26813627254509, 94.35911823647294, 94.45010020040081, 94.54108216432866, 94.63206412825652, 94.72304609218438, 94.81402805611222, 94.90501002004008, 94.99599198396794, 95.08697394789579, 95.17795591182364, 95.2689378757515, 95.35991983967936, 95.45090180360722, 95.54188376753507, 95.63286573146291, 95.72384769539079, 95.81482965931863, 95.90581162324649, 95.99679358717435, 96.0877755511022, 96.17875751503006, 96.26973947895792, 96.36072144288576, 96.45170340681364, 96.54268537074148, 96.63366733466934, 96.7246492985972, 96.81563126252505, 96.9066132264529, 96.99759519038076, 97.08857715430861, 97.17955911823648, 97.27054108216433, 97.36152304609219, 97.45250501002005, 97.54348697394789, 97.63446893787575, 97.72545090180361, 97.81643286573146, 97.90741482965932, 97.99839679358718, 98.08937875751504, 98.18036072144288, 98.27134268537074, 98.36232464929859, 98.45330661322646, 98.5442885771543, 98.63527054108216, 98.72625250501002, 98.81723446893787, 98.90821643286573, 98.99919839679359, 99.09018036072143, 99.1811623246493, 99.27214428857715, 99.36312625250501, 99.45410821643287, 99.54509018036072, 99.63607214428858, 99.72705410821644, 99.81803607214428, 99.90901803607215, 100.0])
+              .range(['#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#ffffccff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#d9f0a3ff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#addd8eff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#78c679ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#31a354ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff', '#006837ff']);
+    
+
+    color_map_c2d8c27832f3dd867eefd8d404e04e93.x = d3.scale.linear()
+              .domain([54.6, 100.0])
+              .range([0, 450 - 50]);
+
+    color_map_c2d8c27832f3dd867eefd8d404e04e93.legend = L.control({position: 'topright'});
+    color_map_c2d8c27832f3dd867eefd8d404e04e93.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_c2d8c27832f3dd867eefd8d404e04e93.legend.addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+
+    color_map_c2d8c27832f3dd867eefd8d404e04e93.xAxis = d3.svg.axis()
+        .scale(color_map_c2d8c27832f3dd867eefd8d404e04e93.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([54.6, 62.16666666666667, 69.73333333333333, 77.3, 84.86666666666667, 92.43333333333334, 100.0]);
+
+    color_map_c2d8c27832f3dd867eefd8d404e04e93.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_c2d8c27832f3dd867eefd8d404e04e93.g = color_map_c2d8c27832f3dd867eefd8d404e04e93.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_c2d8c27832f3dd867eefd8d404e04e93.g.selectAll("rect")
+        .data(color_map_c2d8c27832f3dd867eefd8d404e04e93.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_c2d8c27832f3dd867eefd8d404e04e93.x(color_map_c2d8c27832f3dd867eefd8d404e04e93.color.domain()[i - 1]) : color_map_c2d8c27832f3dd867eefd8d404e04e93.x.range()[0],
+            x1: i < color_map_c2d8c27832f3dd867eefd8d404e04e93.color.domain().length ? color_map_c2d8c27832f3dd867eefd8d404e04e93.x(color_map_c2d8c27832f3dd867eefd8d404e04e93.color.domain()[i]) : color_map_c2d8c27832f3dd867eefd8d404e04e93.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_c2d8c27832f3dd867eefd8d404e04e93.g.call(color_map_c2d8c27832f3dd867eefd8d404e04e93.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Coverage %");
+    
+            choropleth_33e80f6243e7f7ef1c2d9421a41d9fbf.addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+        {
+            const map = map_b53d7d1ef3b498137626614fda2a3f6b;
+            const layer = choropleth_33e80f6243e7f7ef1c2d9421a41d9fbf;
+            const colormap = color_map_c2d8c27832f3dd867eefd8d404e04e93;
+            colormap.layers = (colormap.layers || []).concat(layer);
+            const updateLegend = function() {
+                const show = colormap.layers.some((item) => map.hasLayer(item));
+                colormap.svg.style("display", show ? null : "none");
+            };
+            layer.on("add remove", updateLegend);
+            updateLegend();
+        }
+        
+    
+        function geo_json_6495efd4b3f65845941112e4dba63ef6_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "black", "fillOpacity": 0, "weight": 1};
+            }
+        }
+
+        function geo_json_6495efd4b3f65845941112e4dba63ef6_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                });
+            })(layer);
+
+            layer.on({
+            });
+        };
+        var geo_json_6495efd4b3f65845941112e4dba63ef6 = L.geoJson(null, {
+                onEachFeature: geo_json_6495efd4b3f65845941112e4dba63ef6_onEachFeature,
+            
+                style: geo_json_6495efd4b3f65845941112e4dba63ef6_styler,
+            ...{
+}
+        });
+
+        function geo_json_6495efd4b3f65845941112e4dba63ef6_add (data) {
+            geo_json_6495efd4b3f65845941112e4dba63ef6
+                .addData(data);
+        }
+            geo_json_6495efd4b3f65845941112e4dba63ef6_add({"features": [{"geometry": {"coordinates": [[[34.3325, 31.41999999999999], [34.347, 31.420000000000005], [34.347, 31.43350000000001], [34.341, 31.427999999999997], [34.3325, 31.41999999999999]]], "type": "Polygon"}, "id": "0", "properties": {"area": 1037971.7024476776, "coverage": 100.0, "covered_area": 1037628.1628200694, "name": "\u0645\u062e\u064a\u0645 \u062f\u064a\u0631 \u0627\u0644\u0628\u0644\u062d", "nearest_m": 282, "pop_per_service": 5500.0, "population": 22000, "services": 4, "uncovered_area": 343.53962760826107, "unserved_pop": 0}, "type": "Feature"}, {"geometry": {"coordinates": [[[34.326, 31.408000000000005], [34.356, 31.407999999999998], [34.356, 31.41999999999999], [34.347, 31.420000000000005], [34.3325, 31.41999999999999], [34.327, 31.415], [34.326, 31.408000000000005]]], "type": "Polygon"}, "id": "1", "properties": {"area": 3559387.4892606135, "coverage": 54.6, "covered_area": 1942335.8571932914, "name": "\u0648\u0633\u0637 \u062f\u064a\u0631 \u0627\u0644\u0628\u0644\u062d", "nearest_m": 725, "pop_per_service": 6000.0, "population": 18000, "services": 3, "uncovered_area": 1617051.632067322, "unserved_pop": 8172}, "type": "Feature"}, {"geometry": {"coordinates": [[[34.326, 31.396000000000004], [34.356, 31.395999999999997], [34.356, 31.399999999999995], [34.356, 31.407999999999998], [34.326, 31.408000000000005], [34.326, 31.396000000000004]]], "type": "Polygon"}, "id": "2", "properties": {"area": 3794500.9496589755, "coverage": 61.8, "covered_area": 2343312.1424003216, "name": "\u062c\u0646\u0648\u0628 \u062f\u064a\u0631 \u0627\u0644\u0628\u0644\u062d", "nearest_m": 346, "pop_per_service": 1800.0, "population": 9000, "services": 5, "uncovered_area": 1451188.807258654, "unserved_pop": 3438}, "type": "Feature"}, {"geometry": {"coordinates": [[[34.347, 31.420000000000005], [34.356, 31.41999999999999], [34.37, 31.419999999999998], [34.37, 31.435999999999996], [34.35, 31.436499999999995], [34.347, 31.43350000000001], [34.347, 31.420000000000005]]], "type": "Polygon"}, "id": "3", "properties": {"area": 3898913.036447035, "coverage": 67.1, "covered_area": 2616861.4919836516, "name": "\u0634\u0645\u0627\u0644 \u062f\u064a\u0631 \u0627\u0644\u0628\u0644\u062d", "nearest_m": 487, "pop_per_service": 4667.0, "population": 14000, "services": 3, "uncovered_area": 1282051.5444633835, "unserved_pop": 4606}, "type": "Feature"}, {"geometry": {"coordinates": [[[34.356, 31.399999999999995], [34.381, 31.400000000000006], [34.381, 31.419999999999998], [34.37, 31.419999999999998], [34.356, 31.41999999999999], [34.356, 31.407999999999998], [34.356, 31.399999999999995]]], "type": "Polygon"}, "id": "4", "properties": {"area": 5269705.007538649, "coverage": 62.9, "covered_area": 3314083.3610205753, "name": "\u0634\u0631\u0642 \u062f\u064a\u0631 \u0627\u0644\u0628\u0644\u062d", "nearest_m": 656, "pop_per_service": 2400.0, "population": 12000, "services": 5, "uncovered_area": 1955621.646518074, "unserved_pop": 4452}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_6495efd4b3f65845941112e4dba63ef6.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null || feature === undefined) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let escapeHtml = value => String(value).replace(/[&<>"']/g, c => (
+        {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]
+    ));
+    let fields = ["name", "population", "services", "coverage"];
+    let aliases = ["\u0627\u0644\u062d\u064a:", "\u0627\u0644\u0633\u0643\u0627\u0646:", "\u0627\u0644\u062e\u062f\u0645\u0627\u062a:", "\u0627\u0644\u062a\u063a\u0637\u064a\u0629 %:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${escapeHtml(handleObject((layer.feature.properties || {})[v]))}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+        ...{
+  "sticky": true,
+},
+        className: "foliumtooltip geo_json_tooltip_c959a775ab8d6fd416f332f6fde71e38"
+    });
+                     
+    
+            geo_json_6495efd4b3f65845941112e4dba63ef6.addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var marker_bfff5b3f7213e60deb02a942f75021ef = L.marker(
+                [31.41148, 34.349],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_47510bf40d0b31714a129b433da78684 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0540ab59760c480aa487cdf79472166e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_ce3a2a2457004a299cdeff961daa7bcd = $(`<div id="html_ce3a2a2457004a299cdeff961daa7bcd" style="width: 100.0%; height: 100.0%;">مدرسة شهداء دير البلح - السعة: 800</div>`)[0];
+            
+                popup_0540ab59760c480aa487cdf79472166e.setContent(html_ce3a2a2457004a299cdeff961daa7bcd);
+            
+        
+        
+        
+
+        marker_bfff5b3f7213e60deb02a942f75021ef.bindPopup(popup_0540ab59760c480aa487cdf79472166e)
+        ;
+
+        
+        
+        
+    
+    
+            marker_bfff5b3f7213e60deb02a942f75021ef.bindTooltip(
+                `<div>
+                     مدرسة شهداء دير البلح
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_bfff5b3f7213e60deb02a942f75021ef.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bfff5b3f7213e60deb02a942f75021ef.setIcon(icon_47510bf40d0b31714a129b433da78684);
+            
+    
+            var marker_de39b6988b687147c2654b32e8e6d10b = L.marker(
+                [31.40468, 34.35418],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_559885c8e10a63ee0ebb8d6fb4812bb9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0956ab0e0fb41f1f87ffe6aee652ae39 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_659fd11d906270cb6d41a9169501a68a = $(`<div id="html_659fd11d906270cb6d41a9169501a68a" style="width: 100.0%; height: 100.0%;">مدرسة دير البلح الابتدائية (ج+د) - السعة: 900</div>`)[0];
+            
+                popup_0956ab0e0fb41f1f87ffe6aee652ae39.setContent(html_659fd11d906270cb6d41a9169501a68a);
+            
+        
+        
+        
+
+        marker_de39b6988b687147c2654b32e8e6d10b.bindPopup(popup_0956ab0e0fb41f1f87ffe6aee652ae39)
+        ;
+
+        
+        
+        
+    
+    
+            marker_de39b6988b687147c2654b32e8e6d10b.bindTooltip(
+                `<div>
+                     مدرسة دير البلح الابتدائية (ج+د)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_de39b6988b687147c2654b32e8e6d10b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_de39b6988b687147c2654b32e8e6d10b.setIcon(icon_559885c8e10a63ee0ebb8d6fb4812bb9);
+            
+    
+            var marker_ec807e664dae4b1ffb41149ec2841139 = L.marker(
+                [31.41633, 34.34992],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_c416767678f7d9dd2584dea6e6dc86f9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cde07650d52c777d5b1e1ebac61776bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_755617cc21c33e6dedf1c6e59aba6443 = $(`<div id="html_755617cc21c33e6dedf1c6e59aba6443" style="width: 100.0%; height: 100.0%;">مدرسة عبد الكريم العكلوك للبنين - السعة: 665</div>`)[0];
+            
+                popup_cde07650d52c777d5b1e1ebac61776bc.setContent(html_755617cc21c33e6dedf1c6e59aba6443);
+            
+        
+        
+        
+
+        marker_ec807e664dae4b1ffb41149ec2841139.bindPopup(popup_cde07650d52c777d5b1e1ebac61776bc)
+        ;
+
+        
+        
+        
+    
+    
+            marker_ec807e664dae4b1ffb41149ec2841139.bindTooltip(
+                `<div>
+                     مدرسة عبد الكريم العكلوك للبنين
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_ec807e664dae4b1ffb41149ec2841139.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ec807e664dae4b1ffb41149ec2841139.setIcon(icon_c416767678f7d9dd2584dea6e6dc86f9);
+            
+    
+            var marker_a190a813bfb73a5f8bf2904680c29edb = L.marker(
+                [31.4171, 34.34861],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_a8cfff2cdf856d95b4227ae33c68dbe4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_65ab743b20d1b514ee8a17849418e843 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_0e2474549a0b8a6811842f9705f3bab8 = $(`<div id="html_0e2474549a0b8a6811842f9705f3bab8" style="width: 100.0%; height: 100.0%;">مدرسة العائشية للبنات - السعة: 750</div>`)[0];
+            
+                popup_65ab743b20d1b514ee8a17849418e843.setContent(html_0e2474549a0b8a6811842f9705f3bab8);
+            
+        
+        
+        
+
+        marker_a190a813bfb73a5f8bf2904680c29edb.bindPopup(popup_65ab743b20d1b514ee8a17849418e843)
+        ;
+
+        
+        
+        
+    
+    
+            marker_a190a813bfb73a5f8bf2904680c29edb.bindTooltip(
+                `<div>
+                     مدرسة العائشية للبنات
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a190a813bfb73a5f8bf2904680c29edb.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a190a813bfb73a5f8bf2904680c29edb.setIcon(icon_a8cfff2cdf856d95b4227ae33c68dbe4);
+            
+    
+            var marker_63d9d429ebecdd91ca26df8747ef56c3 = L.marker(
+                [31.42761, 34.35273],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_fc045a39052f197f8d29d592a2652d7c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_06906be82ea903a176135fa5198ce7ba = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_6de771253f4c445384c84642b2d80056 = $(`<div id="html_6de771253f4c445384c84642b2d80056" style="width: 100.0%; height: 100.0%;">مدرسة الصلاح الخيرية - السعة: 500</div>`)[0];
+            
+                popup_06906be82ea903a176135fa5198ce7ba.setContent(html_6de771253f4c445384c84642b2d80056);
+            
+        
+        
+        
+
+        marker_63d9d429ebecdd91ca26df8747ef56c3.bindPopup(popup_06906be82ea903a176135fa5198ce7ba)
+        ;
+
+        
+        
+        
+    
+    
+            marker_63d9d429ebecdd91ca26df8747ef56c3.bindTooltip(
+                `<div>
+                     مدرسة الصلاح الخيرية
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_63d9d429ebecdd91ca26df8747ef56c3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_63d9d429ebecdd91ca26df8747ef56c3.setIcon(icon_fc045a39052f197f8d29d592a2652d7c);
+            
+    
+            var marker_08d31ad2e8c2a872fd6353a31b25d7e8 = L.marker(
+                [31.42713, 34.35209],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_f3996ac5cfd17f916b3882c6f4d81114 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6e100992a054c64abd77e9ce62865ff5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_bc59c7fe369da8cec044d49bbe44cb92 = $(`<div id="html_bc59c7fe369da8cec044d49bbe44cb92" style="width: 100.0%; height: 100.0%;">مدرسة خديجة بنت خويلد الخيرية - السعة: 450</div>`)[0];
+            
+                popup_6e100992a054c64abd77e9ce62865ff5.setContent(html_bc59c7fe369da8cec044d49bbe44cb92);
+            
+        
+        
+        
+
+        marker_08d31ad2e8c2a872fd6353a31b25d7e8.bindPopup(popup_6e100992a054c64abd77e9ce62865ff5)
+        ;
+
+        
+        
+        
+    
+    
+            marker_08d31ad2e8c2a872fd6353a31b25d7e8.bindTooltip(
+                `<div>
+                     مدرسة خديجة بنت خويلد الخيرية
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_08d31ad2e8c2a872fd6353a31b25d7e8.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_08d31ad2e8c2a872fd6353a31b25d7e8.setIcon(icon_f3996ac5cfd17f916b3882c6f4d81114);
+            
+    
+            var marker_11ab43ff1d275b06d41794b20c22d63d = L.marker(
+                [31.42368, 34.33749],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_9cc1570d11cfb9050404a685bed31d65 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_66a3bfd1213b8994fe21ade5366adc31 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_1cac8c6b597b019b9d76800b1cb2d86f = $(`<div id="html_1cac8c6b597b019b9d76800b1cb2d86f" style="width: 100.0%; height: 100.0%;">مدرسة ذكور دير البلح الابتدائية (ب) - السعة: 1000</div>`)[0];
+            
+                popup_66a3bfd1213b8994fe21ade5366adc31.setContent(html_1cac8c6b597b019b9d76800b1cb2d86f);
+            
+        
+        
+        
+
+        marker_11ab43ff1d275b06d41794b20c22d63d.bindPopup(popup_66a3bfd1213b8994fe21ade5366adc31)
+        ;
+
+        
+        
+        
+    
+    
+            marker_11ab43ff1d275b06d41794b20c22d63d.bindTooltip(
+                `<div>
+                     مدرسة ذكور دير البلح الابتدائية (ب)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_11ab43ff1d275b06d41794b20c22d63d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_11ab43ff1d275b06d41794b20c22d63d.setIcon(icon_9cc1570d11cfb9050404a685bed31d65);
+            
+    
+            var marker_446bf7893c128a7e64cfc33f6ce3da9c = L.marker(
+                [31.42411, 34.33795],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_18581b060e56aa56752a889d26a82a33 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d81cb5aac0de958c566bff7f1f8b1eb8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_ff692761cd082535529a6f846b566e10 = $(`<div id="html_ff692761cd082535529a6f846b566e10" style="width: 100.0%; height: 100.0%;">مدرسة ذكور دير البلح الاعدادية (ب) - السعة: 950</div>`)[0];
+            
+                popup_d81cb5aac0de958c566bff7f1f8b1eb8.setContent(html_ff692761cd082535529a6f846b566e10);
+            
+        
+        
+        
+
+        marker_446bf7893c128a7e64cfc33f6ce3da9c.bindPopup(popup_d81cb5aac0de958c566bff7f1f8b1eb8)
+        ;
+
+        
+        
+        
+    
+    
+            marker_446bf7893c128a7e64cfc33f6ce3da9c.bindTooltip(
+                `<div>
+                     مدرسة ذكور دير البلح الاعدادية (ب)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_446bf7893c128a7e64cfc33f6ce3da9c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_446bf7893c128a7e64cfc33f6ce3da9c.setIcon(icon_18581b060e56aa56752a889d26a82a33);
+            
+    
+            var marker_bc7856ced19fcb002c2a09da4013e8ad = L.marker(
+                [31.41549, 34.36593],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_261690c44a5971afb13e155286c6fca1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_716533d9d4325d85efa44f5ddaf3943b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_5db6c62449f74d921ecd3305d7a72a70 = $(`<div id="html_5db6c62449f74d921ecd3305d7a72a70" style="width: 100.0%; height: 100.0%;">مدرسة سكينة بنت الحسين الثانوية للبنات - السعة: 665</div>`)[0];
+            
+                popup_716533d9d4325d85efa44f5ddaf3943b.setContent(html_5db6c62449f74d921ecd3305d7a72a70);
+            
+        
+        
+        
+
+        marker_bc7856ced19fcb002c2a09da4013e8ad.bindPopup(popup_716533d9d4325d85efa44f5ddaf3943b)
+        ;
+
+        
+        
+        
+    
+    
+            marker_bc7856ced19fcb002c2a09da4013e8ad.bindTooltip(
+                `<div>
+                     مدرسة سكينة بنت الحسين الثانوية للبنات
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_bc7856ced19fcb002c2a09da4013e8ad.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bc7856ced19fcb002c2a09da4013e8ad.setIcon(icon_261690c44a5971afb13e155286c6fca1);
+            
+    
+            var marker_d0ac4611e7f40313a1445a3593877659 = L.marker(
+                [31.42697, 34.36353],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_66d2b06c1de1a7be4fbae86aef15d53f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d0cd9df2984e62be35c58bc8bc3069f4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_d07ea5db0d5d49aee859e39317b771da = $(`<div id="html_d07ea5db0d5d49aee859e39317b771da" style="width: 100.0%; height: 100.0%;">مدرسة ابن رشد الاساسية المشتركة - السعة: 600</div>`)[0];
+            
+                popup_d0cd9df2984e62be35c58bc8bc3069f4.setContent(html_d07ea5db0d5d49aee859e39317b771da);
+            
+        
+        
+        
+
+        marker_d0ac4611e7f40313a1445a3593877659.bindPopup(popup_d0cd9df2984e62be35c58bc8bc3069f4)
+        ;
+
+        
+        
+        
+    
+    
+            marker_d0ac4611e7f40313a1445a3593877659.bindTooltip(
+                `<div>
+                     مدرسة ابن رشد الاساسية المشتركة
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d0ac4611e7f40313a1445a3593877659.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d0ac4611e7f40313a1445a3593877659.setIcon(icon_66d2b06c1de1a7be4fbae86aef15d53f);
+            
+    
+            var marker_4f281cf9fc78a59a825017beb9bc0315 = L.marker(
+                [31.39774, 34.32883],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_0ab01781db41c99f22ea8f9ad4d4e42f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e26c0cbcb55b7fc927d5ee6cfb36bb30 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_1226f761d9707bb6a86dbf34619cc188 = $(`<div id="html_1226f761d9707bb6a86dbf34619cc188" style="width: 100.0%; height: 100.0%;">مدرسة دير البلح الصناعية الثانوية - السعة: 400</div>`)[0];
+            
+                popup_e26c0cbcb55b7fc927d5ee6cfb36bb30.setContent(html_1226f761d9707bb6a86dbf34619cc188);
+            
+        
+        
+        
+
+        marker_4f281cf9fc78a59a825017beb9bc0315.bindPopup(popup_e26c0cbcb55b7fc927d5ee6cfb36bb30)
+        ;
+
+        
+        
+        
+    
+    
+            marker_4f281cf9fc78a59a825017beb9bc0315.bindTooltip(
+                `<div>
+                     مدرسة دير البلح الصناعية الثانوية
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4f281cf9fc78a59a825017beb9bc0315.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4f281cf9fc78a59a825017beb9bc0315.setIcon(icon_0ab01781db41c99f22ea8f9ad4d4e42f);
+            
+    
+            var marker_205409baeab6e88ae503c86e3d128c83 = L.marker(
+                [31.39851, 34.32849],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_9ca7372f3c90fe709302636401837f68 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_14016d625a8d3e2a1d3dcce4f86e300e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_2b25c50221b1dff891606deb84655cd3 = $(`<div id="html_2b25c50221b1dff891606deb84655cd3" style="width: 100.0%; height: 100.0%;">مدرسة عبدالله بن رواحة الاعدادية للبنات - السعة: 850</div>`)[0];
+            
+                popup_14016d625a8d3e2a1d3dcce4f86e300e.setContent(html_2b25c50221b1dff891606deb84655cd3);
+            
+        
+        
+        
+
+        marker_205409baeab6e88ae503c86e3d128c83.bindPopup(popup_14016d625a8d3e2a1d3dcce4f86e300e)
+        ;
+
+        
+        
+        
+    
+    
+            marker_205409baeab6e88ae503c86e3d128c83.bindTooltip(
+                `<div>
+                     مدرسة عبدالله بن رواحة الاعدادية للبنات
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_205409baeab6e88ae503c86e3d128c83.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_205409baeab6e88ae503c86e3d128c83.setIcon(icon_9ca7372f3c90fe709302636401837f68);
+            
+    
+            var marker_e94e0bc588b32b7cb0c1f0a17d5343c6 = L.marker(
+                [31.41381, 34.37894],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_aaca44bb1951d863878acdf794a69b31 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fad0aa6050552b766f784b5f59db189e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_05f97b2166c718332fe00104c09779da = $(`<div id="html_05f97b2166c718332fe00104c09779da" style="width: 100.0%; height: 100.0%;">مدرسة ابن زيدون الاساسية - السعة: 550</div>`)[0];
+            
+                popup_fad0aa6050552b766f784b5f59db189e.setContent(html_05f97b2166c718332fe00104c09779da);
+            
+        
+        
+        
+
+        marker_e94e0bc588b32b7cb0c1f0a17d5343c6.bindPopup(popup_fad0aa6050552b766f784b5f59db189e)
+        ;
+
+        
+        
+        
+    
+    
+            marker_e94e0bc588b32b7cb0c1f0a17d5343c6.bindTooltip(
+                `<div>
+                     مدرسة ابن زيدون الاساسية
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e94e0bc588b32b7cb0c1f0a17d5343c6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e94e0bc588b32b7cb0c1f0a17d5343c6.setIcon(icon_aaca44bb1951d863878acdf794a69b31);
+            
+    
+            var marker_3b434885b256fd62324bb5dbd6331751 = L.marker(
+                [31.42877, 34.3448],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_f4ac5bab315daa93c2dc7ec8961b4660 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_157d99a50bfc9cc195361bbb784dd9d7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_3877a46fe1946582fe86d9b754103d38 = $(`<div id="html_3877a46fe1946582fe86d9b754103d38" style="width: 100.0%; height: 100.0%;">مدرسة 14 (بلا اسم في الخريطة) - السعة: 700</div>`)[0];
+            
+                popup_157d99a50bfc9cc195361bbb784dd9d7.setContent(html_3877a46fe1946582fe86d9b754103d38);
+            
+        
+        
+        
+
+        marker_3b434885b256fd62324bb5dbd6331751.bindPopup(popup_157d99a50bfc9cc195361bbb784dd9d7)
+        ;
+
+        
+        
+        
+    
+    
+            marker_3b434885b256fd62324bb5dbd6331751.bindTooltip(
+                `<div>
+                     مدرسة 14 (بلا اسم في الخريطة)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3b434885b256fd62324bb5dbd6331751.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3b434885b256fd62324bb5dbd6331751.setIcon(icon_f4ac5bab315daa93c2dc7ec8961b4660);
+            
+    
+            var marker_9918e352704e46f408e0c245f66c9677 = L.marker(
+                [31.42273, 34.34426],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_92cb1d505f1cb6bdad1637c17e739a33 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7ebad885d0cc84ab8bfe2aeaeed09d06 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_c70de532c5a0c73b06a2409e062a3f59 = $(`<div id="html_c70de532c5a0c73b06a2409e062a3f59" style="width: 100.0%; height: 100.0%;">مدرسة 15 (بلا اسم في الخريطة) - السعة: 650</div>`)[0];
+            
+                popup_7ebad885d0cc84ab8bfe2aeaeed09d06.setContent(html_c70de532c5a0c73b06a2409e062a3f59);
+            
+        
+        
+        
+
+        marker_9918e352704e46f408e0c245f66c9677.bindPopup(popup_7ebad885d0cc84ab8bfe2aeaeed09d06)
+        ;
+
+        
+        
+        
+    
+    
+            marker_9918e352704e46f408e0c245f66c9677.bindTooltip(
+                `<div>
+                     مدرسة 15 (بلا اسم في الخريطة)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9918e352704e46f408e0c245f66c9677.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9918e352704e46f408e0c245f66c9677.setIcon(icon_92cb1d505f1cb6bdad1637c17e739a33);
+            
+    
+            var marker_80d70c592024c7b34a3c2685f5aa3ddd = L.marker(
+                [31.40507, 34.34036],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_c68d240b5d1217eb7dace76d3f1fb8af = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_25995435bed72428e0b3adec4e00c8c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_f6e5cf091d7911709fbb7b1be8d4c626 = $(`<div id="html_f6e5cf091d7911709fbb7b1be8d4c626" style="width: 100.0%; height: 100.0%;">مدرسة 16 (بلا اسم في الخريطة) - السعة: 600</div>`)[0];
+            
+                popup_25995435bed72428e0b3adec4e00c8c5.setContent(html_f6e5cf091d7911709fbb7b1be8d4c626);
+            
+        
+        
+        
+
+        marker_80d70c592024c7b34a3c2685f5aa3ddd.bindPopup(popup_25995435bed72428e0b3adec4e00c8c5)
+        ;
+
+        
+        
+        
+    
+    
+            marker_80d70c592024c7b34a3c2685f5aa3ddd.bindTooltip(
+                `<div>
+                     مدرسة 16 (بلا اسم في الخريطة)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_80d70c592024c7b34a3c2685f5aa3ddd.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_80d70c592024c7b34a3c2685f5aa3ddd.setIcon(icon_c68d240b5d1217eb7dace76d3f1fb8af);
+            
+    
+            var marker_15caf094f9d5d7225c1b4def94aeaddd = L.marker(
+                [31.40363, 34.35519],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_61843355a180f59f6e2612935f8e73cf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_42147b858fe537187f01a8c9cb281b1c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_f83874e5c2720c05dfe281601f049b80 = $(`<div id="html_f83874e5c2720c05dfe281601f049b80" style="width: 100.0%; height: 100.0%;">مدرسة 17 (بلا اسم في الخريطة) - السعة: 720</div>`)[0];
+            
+                popup_42147b858fe537187f01a8c9cb281b1c.setContent(html_f83874e5c2720c05dfe281601f049b80);
+            
+        
+        
+        
+
+        marker_15caf094f9d5d7225c1b4def94aeaddd.bindPopup(popup_42147b858fe537187f01a8c9cb281b1c)
+        ;
+
+        
+        
+        
+    
+    
+            marker_15caf094f9d5d7225c1b4def94aeaddd.bindTooltip(
+                `<div>
+                     مدرسة 17 (بلا اسم في الخريطة)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_15caf094f9d5d7225c1b4def94aeaddd.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_15caf094f9d5d7225c1b4def94aeaddd.setIcon(icon_61843355a180f59f6e2612935f8e73cf);
+            
+    
+            var marker_69a4a9851e0fb9c340532576ce4cf9aa = L.marker(
+                [31.41638, 34.36467],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_122c6a4eaaeb05393197979618a917db = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_50443514daae0eceee8d641a9c9d8c58 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_238f8d8a880f226406df5f7c8afe387b = $(`<div id="html_238f8d8a880f226406df5f7c8afe387b" style="width: 100.0%; height: 100.0%;">مدرسة 18 (بلا اسم في الخريطة) - السعة: 680</div>`)[0];
+            
+                popup_50443514daae0eceee8d641a9c9d8c58.setContent(html_238f8d8a880f226406df5f7c8afe387b);
+            
+        
+        
+        
+
+        marker_69a4a9851e0fb9c340532576ce4cf9aa.bindPopup(popup_50443514daae0eceee8d641a9c9d8c58)
+        ;
+
+        
+        
+        
+    
+    
+            marker_69a4a9851e0fb9c340532576ce4cf9aa.bindTooltip(
+                `<div>
+                     مدرسة 18 (بلا اسم في الخريطة)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_69a4a9851e0fb9c340532576ce4cf9aa.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_69a4a9851e0fb9c340532576ce4cf9aa.setIcon(icon_122c6a4eaaeb05393197979618a917db);
+            
+    
+            var marker_974074ab7bc860d03a584b37fad579a7 = L.marker(
+                [31.41736, 34.36276],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_15dde024649bdf2d2bb833658f462b25 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_023703642ab86739e6e670706141ffc9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_27898dacfe60baeaf2e47072187a6ccd = $(`<div id="html_27898dacfe60baeaf2e47072187a6ccd" style="width: 100.0%; height: 100.0%;">مدرسة 19 (بلا اسم في الخريطة) - السعة: 500</div>`)[0];
+            
+                popup_023703642ab86739e6e670706141ffc9.setContent(html_27898dacfe60baeaf2e47072187a6ccd);
+            
+        
+        
+        
+
+        marker_974074ab7bc860d03a584b37fad579a7.bindPopup(popup_023703642ab86739e6e670706141ffc9)
+        ;
+
+        
+        
+        
+    
+    
+            marker_974074ab7bc860d03a584b37fad579a7.bindTooltip(
+                `<div>
+                     مدرسة 19 (بلا اسم في الخريطة)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_974074ab7bc860d03a584b37fad579a7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_974074ab7bc860d03a584b37fad579a7.setIcon(icon_15dde024649bdf2d2bb833658f462b25);
+            
+    
+            var marker_c44f742cadc7ef8341c05ae67a75c8b1 = L.marker(
+                [31.40305, 34.36401],
+                {
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+        
+    
+            var icon_e374178c6251e4c4c89181625fc29b1f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b860d512cad2c7e632168d9f15f2bb4e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+        
+        
+        
+        
+            var html_9617b0fa720ce6f2e01772d40f963ee8 = $(`<div id="html_9617b0fa720ce6f2e01772d40f963ee8" style="width: 100.0%; height: 100.0%;">مدرسة 20 (بلا اسم في الخريطة) - السعة: 450</div>`)[0];
+            
+                popup_b860d512cad2c7e632168d9f15f2bb4e.setContent(html_9617b0fa720ce6f2e01772d40f963ee8);
+            
+        
+        
+        
+
+        marker_c44f742cadc7ef8341c05ae67a75c8b1.bindPopup(popup_b860d512cad2c7e632168d9f15f2bb4e)
+        ;
+
+        
+        
+        
+    
+    
+            marker_c44f742cadc7ef8341c05ae67a75c8b1.bindTooltip(
+                `<div>
+                     مدرسة 20 (بلا اسم في الخريطة)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c44f742cadc7ef8341c05ae67a75c8b1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c44f742cadc7ef8341c05ae67a75c8b1.setIcon(icon_e374178c6251e4c4c89181625fc29b1f);
+            
+    
+            var layer_control_8d299288fcc6a1091f218e8aba867058_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_a99446e1857102049633b612252998d1,
+                },
+                overlays :  {
+                    "\u0646\u0633\u0628\u0629 \u0627\u0644\u062a\u063a\u0637\u064a\u0629" : choropleth_33e80f6243e7f7ef1c2d9421a41d9fbf,
+                    "\u0627\u0644\u0623\u062d\u064a\u0627\u0621" : geo_json_6495efd4b3f65845941112e4dba63ef6,
+                },
+            };
+            let layer_control_8d299288fcc6a1091f218e8aba867058 = L.control.layers(
+                layer_control_8d299288fcc6a1091f218e8aba867058_layers.base_layers,
+                layer_control_8d299288fcc6a1091f218e8aba867058_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_b53d7d1ef3b498137626614fda2a3f6b);
+
+        
+</script>
+</html>
